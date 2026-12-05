@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHZ FEEDS LIMITED – ERP Prototype</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#16794c"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SHZ Feeds"><script src="chart.umd.js"></script>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--tx:#1b2420;--mut:#6b7770;--bd:#e3e7e4;--pri:#16794c;--prib:#e3f3ea;--red:#c0392b;--amb:#b7791f;--sb:#12231b;--sbt:#c9d6cf;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1512;--card:#17201b;--tx:#e6ece8;--mut:#92a099;--bd:#27332c;--pri:#3fbf86;--prib:#183326;--red:#ef7a6c;--amb:#e0b45a;--sb:#0a100d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1512;--card:#17201b;--tx:#e6ece8;--mut:#92a099;--bd:#27332c;--pri:#3fbf86;--prib:#183326;--red:#ef7a6c;--amb:#e0b45a;--sb:#0a100d;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{display:flex;min-height:100vh}
+aside{width:224px;background:var(--sb);color:var(--sbt);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+.logo{font-weight:700;color:#fff;padding:4px 10px 16px;font-size:15px;letter-spacing:.3px}.logo small{display:block;font-weight:400;color:var(--sbt);font-size:11px}
+aside a{display:block;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--sbt)}aside a:hover{background:#ffffff14}aside a.on{background:var(--pri);color:#fff}
+main{flex:1;min-width:0;padding:18px 22px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}.top h1{font-size:20px;margin:0;flex:1}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 13px;border-radius:8px;cursor:pointer;font:inherit}.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.s{padding:4px 9px;font-size:12px}
+.user{display:flex;align-items:center;gap:8px}.av{width:32px;height:32px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}.k{color:var(--mut);font-size:12px}.v{font-size:20px;font-weight:700;margin-top:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px}.card h3{margin:0 0 10px;font-size:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mut);font-weight:600;font-size:12px}td.n,th.n{text-align:right}
+.b{padding:2px 8px;border-radius:99px;font-size:11px;background:var(--prib);color:var(--pri)}.b.r{background:#c0392b22;color:var(--red)}.b.a{background:#b7791f22;color:var(--amb)}
+input,select{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:100%}label{font-size:12px;color:var(--mut);display:block;margin:8px 0 3px}
+.m{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9;padding:12px}.mb{background:var(--card);border-radius:14px;padding:18px;width:min(720px,100%);max-height:92vh;overflow:auto}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:6px;align-items:end}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:99}
+#mb{display:none}
+@media(max-width:760px){aside{position:fixed;z-index:8;left:-240px;transition:.2s}aside.open{left:0}#mb{display:inline-block}main{padding:14px}.row{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div id="app"><aside id="sb"></aside><main><div class="top"><button class="btn" id="mb" onclick="sb.classList.toggle('open')">☰</button><h1 id="ttl"></h1><button class="btn" onclick="theme()">◐ Theme</button><div class="user"><div class="av">S</div><div><b>Saif</b><div class="k">Owner</div></div></div></div><div id="v"></div></main></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),f=n=>'PKR '+Math.round(n).toLocaleString('en-PK'),T=new Date().toISOString().slice(0,10);
+const P=[{n:'Broiler Starter 50kg',t:'Broiler Starter',br:'Hitech',c:9400,w:9800,r:10000,s:320,m:100},{n:'Broiler Grower 50kg',t:'Broiler Grower',br:'Hitech',c:9150,w:9550,r:9750,s:260,m:100},{n:'Broiler Finisher 50kg',t:'Broiler Finisher',br:'Oryx',c:8900,w:9300,r:9500,s:85,m:100},{n:'Layer Feed 50kg',t:'Layer Feed',br:'Oryx',c:8600,w:9000,r:9200,s:410,m:150},{n:'Breeder Feed 50kg',t:'Breeder Feed',br:'Big Bird',c:9700,w:10100,r:10350,s:60,m:50}];
+const C=[{n:'Ali Poultry Farm',city:'Gujranwala',cat:'Poultry Farmer',b:485000,l:600000},{n:'Rehman Traders',city:'Lahore',cat:'Wholesaler',b:920000,l:1000000},{n:'Bismillah Feed Store',city:'Sialkot',cat:'Retailer',b:215000,l:300000},{n:'Chaudhry Farms',city:'Wazirabad',cat:'Poultry Farmer',b:640000,l:600000},{n:'Noor Poultry',city:'Gujrat',cat:'Poultry Farmer',b:0,l:400000}];
+const S=[{n:'Hitech Feeds Ltd',b:1450000},{n:'Oryx Feeds',b:830000},{n:'Big Bird Feeds',b:310000}];
+const J=[],SA=[],PU=[],EX=[{d:T,cat:'Fuel',amt:18500,by:'Cash',st:'Approved'},{d:T,cat:'Loading & Unloading',amt:9000,by:'Cash',st:'Approved'},{d:T,cat:'Electricity',amt:42000,by:'Bank',st:'Pending'}];
+let sn=1042,pn=318,cur='dash',ch=[];
+function post(d,l){J.push({d:T,no:'JV-'+String(J.length+1).padStart(4,'0'),desc:d,l})}
+const inv0=P.reduce((a,p)=>a+p.s*p.c,0),ar0=C.reduce((a,c)=>a+c.b,0),ap0=S.reduce((a,s)=>a+s.b,0);
+post('Opening balances',[['Cash',450000,0],['Bank',1850000,0],['Inventory',inv0,0],['Accounts Receivable',ar0,0],['Accounts Payable',0,ap0],['Owner Capital',0,450000+1850000+inv0+ar0-ap0]]);
+function sale(c,lines,pm,paid){const tot=lines.reduce((a,l)=>a+l.q*l.pr-l.d,0),cost=lines.reduce((a,l)=>a+l.q*P[l.i].c,0);
+ lines.forEach(l=>P[l.i].s-=l.q);C[c].b+=tot-paid;const no='SHZ-S-'+(sn++);SA.push({no,d:T,c,tot,paid,pm,lines});
+ post('Sale '+no+' – '+C[c].n,[[pm=='Bank'?'Bank':'Cash',paid,0],['Accounts Receivable',tot-paid,0],['Sales Revenue',0,tot],['Cost of Goods Sold',cost,0],['Inventory',0,cost]].filter(x=>x[1]||x[2]));return no}
+sale(0,[{i:0,q:40,pr:9800,d:0}],'Credit',150000);sale(1,[{i:3,q:60,pr:9000,d:5000}],'Credit',200000);sale(2,[{i:1,q:12,pr:9750,d:0}],'Cash',117000);
+function bal(a){return J.reduce((x,j)=>x+j.l.filter(y=>y[0]==a).reduce((z,y)=>z+y[1]-y[2],0),0)}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+function theme(){const r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark'?'light':'dark';go(cur)}
+const NAV=[['dash','Dashboard'],['sales','Sales'],['purch','Purchases'],['inv','Inventory'],['cust','Customers'],['supp','Suppliers'],['exp','Expenses'],['cash','Cash & Bank'],['gl','Accounting'],['rep','Reports'],['set','Settings']];
+function tbl(h,r){return '<div class="tw"><table><tr>'+h.map(x=>'<th'+(x[0]=='#'?' class="n"':'')+'>'+x.replace('#','')+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map((c,i)=>'<td'+(h[i][0]=='#'?' class="n"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+function head(t,b){return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="margin:0">'+t+'</h3>'+(b||'')+'</div>'}
+const V={
+dash(){const ts=SA.filter(s=>s.d==T),tsum=ts.reduce((a,s)=>a+s.tot,0),tp=PU.reduce((a,p)=>a+p.tot,0),te=EX.reduce((a,e)=>a+e.amt,0),rec=ts.reduce((a,s)=>a+s.paid,0),gp=-bal('Sales Revenue')-bal('Cost of Goods Sold')*-1+0;
+ const rev=-bal('Sales Revenue'),cg=bal('Cost of Goods Sold'),np=rev-cg-bal('Expenses');
+ const k=[['Today’s Sales',f(tsum)],['Today’s Purchases',f(tp)],['Today’s Expenses',f(te)],['Cash Received',f(rec)],['Receivables',f(C.reduce((a,c)=>a+c.b,0))],['Payables',f(S.reduce((a,s)=>a+s.b,0))],['Inventory Value',f(P.reduce((a,p)=>a+p.s*p.c,0))],['Stock (bags)',P.reduce((a,p)=>a+p.s,0)],['Gross Profit',f(rev-cg)],['Net Profit',f(np)],['Cash in Hand',f(bal('Cash'))],['Bank Balance',f(bal('Bank'))]];
+ setTimeout(charts,0);return '<div class="grid">'+k.map(x=>'<div class="card"><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div></div>').join('')+'</div><div class="two"><div class="card"><h3>Monthly sales vs purchases (PKR M)</h3><canvas id="c1"></canvas></div><div class="card"><h3>Profit trend (PKR M)</h3><canvas id="c2"></canvas></div><div class="card"><h3>Top-selling feeds (bags)</h3><canvas id="c3"></canvas></div><div class="card"><h3>Customer outstanding (PKR K)</h3><canvas id="c4"></canvas></div></div>'},
+sales(){return head('Sales invoices','<button class="btn p" onclick="saleForm()">+ New Sale</button>')+tbl(['Invoice','Date','Customer','#Total','#Received','#Balance','Method',''],SA.slice().reverse().map(s=>[s.no,s.d,C[s.c].n,f(s.tot),f(s.paid),f(s.tot-s.paid),'<span class="b'+(s.pm=='Credit'?' a':'')+'">'+s.pm+'</span>','<button class="btn s" onclick="invoice(\''+s.no+'\')">View</button>']))+'</div>'},
+purch(){return head('Purchases','<button class="btn p" onclick="purchForm()">+ New Purchase</button>')+tbl(['Bill','Date','Supplier','#Total','#Paid','#Payable'],PU.length?PU.slice().reverse().map(p=>[p.no,p.d,S[p.s].n,f(p.tot),f(p.paid),f(p.tot-p.paid)]):[['PO-0317','2026-12-02','Hitech Feeds Ltd',f(1880000),f(1000000),f(880000)],['PO-0316','2026-11-29','Oryx Feeds',f(1290000),f(1290000),f(0)]])+'</div>'},
+inv(){return head('Products & stock')+tbl(['Product','Feed type','Brand','#Cost','#Wholesale','#Retail','#Stock (bags)','#Min','Status'],P.map(p=>[p.n,p.t,p.br,f(p.c),f(p.w),f(p.r),p.s,p.m,p.s<p.m?'<span class="b r">Low stock</span>':'<span class="b">OK</span>']))+'</div>'},
+cust(){return head('Customers')+tbl(['Customer','City','Category','#Outstanding','#Credit limit','Status',''],C.map((c,i)=>[c.n,c.city,c.cat,f(c.b),f(c.l),c.b>c.l?'<span class="b r">Over limit</span>':c.b>c.l*.8?'<span class="b a">Near limit</span>':'<span class="b">OK</span>','<button class="btn s" onclick="recForm('+i+')">Receive payment</button>']))+'</div>'},
+supp(){return head('Suppliers')+tbl(['Supplier','#Payable',''],S.map((s,i)=>[s.n,f(s.b),'<button class="btn s" onclick="payForm('+i+')">Pay supplier</button>']))+'</div>'},
+exp(){return head('Expenses','<button class="btn p" onclick="expForm()">+ Add Expense</button>')+tbl(['Date','Category','#Amount','Paid by','Approval'],EX.map(e=>[e.d,e.cat,f(e.amt),e.by,'<span class="b'+(e.st=='Pending'?' a':'')+'">'+e.st+'</span>']))+'</div>'},
+cash(){return '<div class="grid"><div class="card"><div class="k">Cash in hand</div><div class="v">'+f(bal('Cash'))+'</div></div><div class="card"><div class="k">Bank – Meezan</div><div class="v">'+f(bal('Bank'))+'</div></div></div>'+head('Daily cash closing','<button class="btn p" onclick="toast(\'Cash closed for '+T+'\')">Close day</button>')+'<p class="k">Transfers, deposits, withdrawals and bank reconciliation appear here in the full build.</p></div>'},
+gl(){return head('Journal entries (auto-posted)')+tbl(['Entry','Date','Description','Account','#Debit','#Credit'],J.slice().reverse().flatMap(j=>j.l.map((l,i)=>[i?'':j.no,i?'':j.d,i?'':j.desc,l[0],l[1]?f(l[1]):'',l[2]?f(l[2]):''])))+'</div>'},
+rep(){const A=['Cash','Bank','Accounts Receivable','Inventory','Accounts Payable','Owner Capital','Sales Revenue','Cost of Goods Sold','Expenses'];let dr=0,cr=0;const r=A.map(a=>{const b=bal(a);b>0?dr+=b:cr-=b;return [a,b>0?f(b):'',b<0?f(-b):'']});r.push(['<b>Total</b>','<b>'+f(dr)+'</b>','<b>'+f(cr)+'</b>']);
+ const rev=-bal('Sales Revenue'),cg=bal('Cost of Goods Sold'),ex=bal('Expenses');return '<div class="two"><div class="card"><h3>Trial balance</h3>'+tbl(['Account','#Debit','#Credit'],r)+'</div><div class="card"><h3>Profit & loss</h3>'+tbl(['Item','#Amount'],[['Sales revenue',f(rev)],['Cost of goods sold',f(cg)],['<b>Gross profit</b>','<b>'+f(rev-cg)+'</b>'],['Expenses',f(ex)],['<b>Net profit</b>','<b>'+f(rev-cg-ex)+'</b>']])+'<p class="k">Profit uses actual inventory cost, as required.</p></div></div>'},
+set(){return head('Business settings')+'<div class="f2"><div><label>Company name</label><input value="SHZ FEEDS LIMITED"></div><div><label>Currency</label><input value="PKR"></div><div><label>Financial year</label><input value="1 Jul – 30 Jun"></div><div><label>Invoice prefix</label><input value="SHZ-S-"></div></div><p><button class="btn p" onclick="toast(\'Settings saved (demo)\')">Save</button></p></div>'}};
+function charts(){ch.forEach(c=>c.destroy());ch=[];const g=getComputedStyle(document.documentElement),pr=g.getPropertyValue('--pri').trim(),tx=g.getPropertyValue('--mut').trim(),o={plugins:{legend:{labels:{color:tx}}},scales:{x:{ticks:{color:tx}},y:{ticks:{color:tx}}}};
+ const mk=(id,t,d,op)=>{const e=document.getElementById(id);if(e)ch.push(new Chart(e,{type:t,data:d,options:op||o}))},m=['Jul','Aug','Sep','Oct','Nov','Dec'];
+ mk('c1','bar',{labels:m,datasets:[{label:'Sales',data:[14.2,15.8,13.9,16.7,18.1,9.4],backgroundColor:pr},{label:'Purchases',data:[12.8,14.1,12.5,15.2,16.3,8.1],backgroundColor:'#b7791f'}]});
+ mk('c2','line',{labels:m,datasets:[{label:'Net profit',data:[.62,.71,.58,.83,.97,.51],borderColor:pr,tension:.3}]});
+ mk('c3','bar',{labels:P.map(p=>p.t),datasets:[{label:'Bags',data:[820,640,410,980,150],backgroundColor:pr}]},{indexAxis:'y',plugins:{legend:{display:false}},scales:o.scales});
+ mk('c4','bar',{labels:C.map(c=>c.n.split(' ')[0]),datasets:[{label:'Outstanding',data:C.map(c=>c.b/1000),backgroundColor:'#c0392b'}]},{plugins:{legend:{display:false}},scales:o.scales})}
+function go(p){cur=p;sb.classList.remove('open');sb.innerHTML='<div class="logo">SHZ FEEDS LIMITED<small>Feed Dealership ERP</small></div>'+NAV.map(n=>'<a class="'+(n[0]==p?'on':'')+'" onclick="go(\''+n[0]+'\')">'+n[1]+'</a>').join('');$('#ttl').textContent=NAV.find(n=>n[0]==p)[1];$('#v').innerHTML=V[p]()}
+function modal(h){const d=document.createElement('div');d.className='m';d.id='md';d.innerHTML='<div class="mb">'+h+'</div>';d.onclick=e=>{if(e.target==d)d.remove()};document.body.appendChild(d)}
+const cl=()=>$('#md').remove(),opt=(a,k)=>a.map((x,i)=>'<option value="'+i+'">'+x[k]+'</option>').join('');
+function lineRow(){const r=document.createElement('div');r.className='row ln';r.innerHTML='<div><label>Product</label><select onchange="pr(this)">'+opt(P,'n')+'</select></div><div><label>Bags</label><input type="number" value="1" min="1"></div><div><label>Price</label><input type="number" value="'+P[0].w+'"></div><div><label>Discount</label><input type="number" value="0"></div><button class="btn s" onclick="this.parentNode.remove()">✕</button>';return r}
+function pr(s){s.closest('.ln').children[2].children[1].value=P[s.value].w}
+function addLine(){$('#lines').appendChild(lineRow())}
+function saleForm(){modal('<h3>New sale invoice – SHZ FEEDS LIMITED</h3><div class="f2"><div><label>Customer</label><select id="sc">'+opt(C,'n')+'</select></div><div><label>Payment method</label><select id="pm"><option>Cash</option><option>Bank</option><option>Credit</option></select></div></div><div id="lines"></div><p><button class="btn s" onclick="addLine()">+ Add product</button></p><label>Amount received (PKR)</label><input id="pd" type="number" value="0"><p><button class="btn p" onclick="saveSale()">Confirm sale</button> <button class="btn" onclick="cl()">Cancel</button></p>');addLine()}
+function saveSale(){const L=[...document.querySelectorAll('.ln')].map(r=>({i:+r.children[0].children[1].value,q:+r.children[1].children[1].value,pr:+r.children[2].children[1].value,d:+r.children[3].children[1].value}));
+ for(const l of L)if(l.q>P[l.i].s)return toast('Blocked: only '+P[l.i].s+' bags of '+P[l.i].n+' in stock');
+ const c=+$('#sc').value,pm=$('#pm').value,tot=L.reduce((a,l)=>a+l.q*l.pr-l.d,0);let pd=pm=='Credit'?+$('#pd').value:(+$('#pd').value||tot);pd=Math.min(pd,tot);
+ const no=sale(c,L,pm,pd);cl();go('sales');toast('Invoice '+no+' posted: stock, ledger & customer balance updated')}
+function invoice(no){const s=SA.find(x=>x.no==no);modal('<h3>SHZ FEEDS LIMITED</h3><p class="k">Invoice '+s.no+' · '+s.d+' · '+C[s.c].n+'</p>'+tbl(['Product','#Bags','#Price','#Amount'],s.lines.map(l=>[P[l.i].n,l.q,f(l.pr),f(l.q*l.pr-l.d)]))+'<p><b>Total '+f(s.tot)+'</b> · Received '+f(s.paid)+' · Balance '+f(s.tot-s.paid)+'</p><button class="btn p" onclick="toast(\'Shared via WhatsApp (demo)\')">WhatsApp</button> <button class="btn" onclick="cl()">Close</button>')}
+function purchForm(){modal('<h3>New purchase</h3><div class="f2"><div><label>Supplier</label><select id="ps">'+opt(S,'n')+'</select></div><div><label>Product</label><select id="pp">'+opt(P,'n')+'</select></div><div><label>Bags</label><input id="pq" type="number" value="100"></div><div><label>Paid now (PKR)</label><input id="ppd" type="number" value="0"></div></div><p><button class="btn p" onclick="savePurch()">Confirm purchase</button> <button class="btn" onclick="cl()">Cancel</button></p>')}
+function savePurch(){const s=+$('#ps').value,i=+$('#pp').value,q=+$('#pq').value,tot=q*P[i].c,pd=Math.min(+$('#ppd').value,tot),no='PO-'+(pn++);P[i].s+=q;S[s].b+=tot-pd;PU.push({no,d:T,s,tot,paid:pd});post('Purchase '+no+' – '+S[s].n,[['Inventory',tot,0],['Cash',0,pd],['Accounts Payable',0,tot-pd]].filter(x=>x[1]||x[2]));cl();go('purch');toast('Purchase posted: stock increased, payable updated')}
+function recForm(i){modal('<h3>Receive payment – '+C[i].n+'</h3><label>Amount</label><input id="ra" type="number" value="'+Math.min(C[i].b,100000)+'"><p><button class="btn p" onclick="saveRec('+i+')">Save receipt</button></p>')}
+function saveRec(i){const a=Math.min(+$('#ra').value,C[i].b);C[i].b-=a;post('Receipt – '+C[i].n,[['Cash',a,0],['Accounts Receivable',0,a]]);cl();go('cust');toast('Receipt posted')}
+function payForm(i){modal('<h3>Pay '+S[i].n+'</h3><label>Amount</label><input id="ra" type="number" value="'+Math.min(S[i].b,200000)+'"><p><button class="btn p" onclick="savePay('+i+')">Save payment</button></p>')}
+function savePay(i){const a=Math.min(+$('#ra').value,S[i].b);S[i].b-=a;post('Supplier payment – '+S[i].n,[['Accounts Payable',a,0],['Cash',0,a]]);cl();go('supp');toast('Payment posted')}
+function expForm(){modal('<h3>Add expense</h3><div class="f2"><div><label>Category</label><select id="ec">'+['Shop rent','Fuel','Electricity','Employee salaries','Vehicle maintenance','Other'].map(x=>'<option>'+x+'</option>').join('')+'</select></div><div><label>Amount</label><input id="ea" type="number" value="5000"></div></div><p><button class="btn p" onclick="saveExp()">Save</button></p>')}
+function saveExp(){const a=+$('#ea').value,c=$('#ec').value;EX.unshift({d:T,cat:c,amt:a,by:'Cash',st:'Approved'});post('Expense – '+c,[['Expenses',a,0],['Cash',0,a]]);cl();go('exp');toast('Expense posted to ledger')}
+EX.filter(e=>e.st=='Approved').forEach(e=>post('Expense – '+e.cat,[['Expenses',e.amt,0],[e.by,0,e.amt]]));
+go('dash');
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
